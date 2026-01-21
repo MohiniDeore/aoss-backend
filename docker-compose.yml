@@ -1,0 +1,22 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: aoss-postgres
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: aoss_db
+      POSTGRES_USER: aoss_user
+      POSTGRES_PASSWORD: aoss_password
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d
+
+volumes:
+  postgres_data:
